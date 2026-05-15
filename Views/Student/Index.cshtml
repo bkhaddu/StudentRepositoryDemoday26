@@ -1,0 +1,80 @@
+﻿@model IEnumerable<StudentRepositoryDemo.Models.Student>
+
+@{
+    ViewData["Title"] = "Student List";
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Student List</h3>
+
+            <a asp-controller="Student" asp-action="Create" class="btn btn-success">
+                Add New Student
+            </a>
+        </div>
+
+        <div class="card-body">
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">
+                    @TempData["Success"]
+                </div>
+            }
+
+            <table class="table table-bordered table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Student Id</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Age</th>
+                        <th style="width: 220px;">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var student in Model)
+                        {
+                            <tr>
+                                <td>@student.StudentId</td>
+                                <td>@student.Name</td>
+                                <td>@student.Course</td>
+                                <td>@student.Age</td>
+                                <td>
+                                    <a asp-controller="Student"
+                                           asp-action="Edit"
+                                           asp-route-id="@student.StudentId"
+                                           class="btn btn-warning btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <a asp-controller="Student"
+                                           asp-action="Delete"
+                                           asp-route-id="@student.StudentId"
+                                           class="btn btn-danger btn-sm">
+                                        Delete
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="text-center text-danger">
+                                No students found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
